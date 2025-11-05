@@ -12,14 +12,14 @@ pipeline {
         stage('Build') {
             steps {
                 // Clean and compile the code
-                sh 'mvn -B clean compile'
+                bat 'mvn -B clean compile'
             }
         }
 
         stage('Test') {
             steps {
                 // Run all tests
-                sh 'mvn -B test'
+                bat 'mvn -B test'
             }
             post {
                 always {
@@ -32,7 +32,7 @@ pipeline {
         stage('Package') {
             steps {
                 // Package the app into a JAR
-                sh 'mvn -B package'
+                bat 'mvn -B package'
             }
         }
     }
