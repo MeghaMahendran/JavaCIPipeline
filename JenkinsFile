@@ -1,0 +1,48 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Checkout') {
+            steps {
+                // Pull your source code from GitHub
+                checkout scm
+            }
+        }
+
+        stage('Build') {
+            steps {
+                // Clean and compile the code
+                sh 'mvn -B clean compile'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                // Run all tests
+                sh 'mvn -B test'
+            }
+            post {
+                always {
+                    // Publish test results in Jenkins UI
+                    junit 'target/surefire-reports/*.xml'
+                }
+            }
+        }
+
+        stage('Package') {
+            steps {
+                // Package the app into a JAR
+                sh 'mvn -B package'
+            }
+        }
+    }
+
+    post {
+        success {
+            echo '✅ Build and tests completed successfully!'
+        }
+        failure {
+            echo '❌ Build failed. Check logs for details.'
+        }
+    }
+}
